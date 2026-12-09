@@ -27,5 +27,12 @@ resource "aws_transfer_user" "transfer_users" {
       uid            = posix_profile.value.uid
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      delete = timeouts.value.delete
+    }
+  }
 }
 

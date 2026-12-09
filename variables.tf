@@ -19,6 +19,8 @@ Optional:
         - gid (required)
         - secondary_gids (optional)
         - uid (required)
+    - timeouts (block):
+        - delete (optional)
 EOT
 
   type = map(object({
@@ -39,6 +41,9 @@ EOT
       gid            = number
       secondary_gids = optional(set(number))
       uid            = number
+    }))
+    timeouts = optional(object({
+      delete = optional(string)
     }))
   }))
   validation {
